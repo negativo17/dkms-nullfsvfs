@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.28
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    A virtual file system that behaves like /dev/null
 License:    GPLv3+
 URL:        https://github.com/abbbi/%{dkms_name}
@@ -25,6 +25,8 @@ BuildRequires:  sed
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
 Requires:   %{dkms_name}-kmod-common = %{?epoch:%{epoch}:}%{version}
 Requires:   dkms
+Requires(post): dkms
+Requires(preun): dkms
 
 %description
 A virtual file system that behaves like /dev/null. It can handle regular file
@@ -63,6 +65,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.28-2
+- Require dkms for the scriptlets.
+
 * Mon Nov 16 2026 Simone Caronni <negativo17@gmail.com> - 0.28-1
 - Update to 0.28.
 - Fix build on EL 10.3+.
