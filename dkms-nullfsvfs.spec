@@ -12,7 +12,7 @@ BuildArch:  noarch
 Source0:    %{url}/archive/v%{version}.tar.gz#/%{dkms_name}-%{version}.tar.gz
 Source1:    %{name}.conf
 %if 0%{?rhel} == 9
-# https://github.com/abbbi/nullfsvfs/commit/63661607ded4e3ee0ba35cf50e1166a2b203daeb
+# EL 9.4 backports the Linux 6.1 tmpfile() change, EL 9.6 the 6.3 mnt_idmap
 Patch0:     %{dkms_name}-el9.patch
 %endif
 %if 0%{?rhel} == 10
@@ -67,6 +67,7 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %changelog
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.29-1
 - Update to 0.29.
+- Use the correct kernel API on EL 9, fixes O_TMPFILE.
 
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.28-2
 - Require dkms for the scriptlets.
