@@ -2,8 +2,8 @@
 %global dkms_name nullfsvfs
 
 Name:       dkms-%{dkms_name}
-Version:    0.28
-Release:    2%{?dist}
+Version:    0.29
+Release:    1%{?dist}
 Summary:    A virtual file system that behaves like /dev/null
 License:    GPLv3+
 URL:        https://github.com/abbbi/%{dkms_name}
@@ -65,6 +65,9 @@ dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.29-1
+- Update to 0.29.
+
 * Mon Nov 30 2026 Simone Caronni <negativo17@gmail.com> - 0.28-2
 - Require dkms for the scriptlets.
 
