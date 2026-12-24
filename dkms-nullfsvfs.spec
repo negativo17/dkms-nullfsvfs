@@ -3,7 +3,7 @@
 
 Name:       dkms-%{dkms_name}
 Version:    0.30
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    A virtual file system that behaves like /dev/null
 License:    GPLv3+
 URL:        https://github.com/abbbi/%{dkms_name}
@@ -12,6 +12,7 @@ BuildArch:  noarch
 Source0:    %{url}/archive/v%{version}.tar.gz#/%{dkms_name}-%{version}.tar.gz
 Source1:    %{name}.conf
 
+BuildRequires:  dkms-rpm-macros
 BuildRequires:  sed
 
 Provides:   %{dkms_name}-kmod = %{?epoch:%{epoch}:}%{version}
@@ -44,19 +45,18 @@ mkdir -p %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 cp -fr %{dkms_name}.c Makefile dkms.conf %{buildroot}%{_usrsrc}/%{dkms_name}-%{version}/
 
 %post
-dkms add -m %{dkms_name} -v %{version} -q --rpm_safe_upgrade || :
-# Rebuild and make available for the currently running kernel:
-dkms build -m %{dkms_name} -v %{version} -q --force
-dkms install -m %{dkms_name} -v %{version} -q --force
+%dkms_post
 
 %preun
-# Remove all versions from DKMS registry:
-dkms remove -m %{dkms_name} -v %{version} -q --all --rpm_safe_upgrade || :
+%dkms_preun
 
 %files
 %{_usrsrc}/%{dkms_name}-%{version}
 
 %changelog
+* Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.30-2
+- Use the dkms scriptlet macros.
+
 * Thu Dec 24 2026 Simone Caronni <negativo17@gmail.com> - 0.30-1
 - Update to 0.30.
 - Drop merged patches.
